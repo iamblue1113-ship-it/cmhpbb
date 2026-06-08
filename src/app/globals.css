@@ -1,0 +1,720 @@
+:root {
+  --bg: #f3f7fb;
+  --bg-deep: #17384a;
+  --text: #15202b;
+  --muted: #66778a;
+  --line: #d8e2ec;
+  --soft-line: #e8eef5;
+  --surface: #ffffff;
+  --surface-cool: #eef5f9;
+  --accent: #0d6b84;
+  --accent-strong: #09546b;
+  --teal: #1b8a8f;
+  --indigo: #456a9d;
+  --danger: #a04458;
+  --success: #23745d;
+  --shadow: 0 14px 34px rgba(31, 54, 78, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+input,
+select {
+  min-height: 40px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  padding: 0 12px;
+}
+
+.pageShell {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 18px 0 42px;
+}
+
+.heroPanel {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 0;
+  min-height: 0;
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(23, 56, 74, 0.98), rgba(15, 85, 105, 0.94)),
+    var(--bg-deep);
+  color: #fff;
+  box-shadow: var(--shadow);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.loadingHero {
+  min-height: 132px;
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #b9d6e4;
+  font-size: 13px;
+}
+
+.eyebrow.dark {
+  color: var(--accent);
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: 36px;
+  line-height: 1.12;
+}
+
+.heroPanel h1 {
+  margin-bottom: 0;
+}
+
+h2 {
+  margin-bottom: 4px;
+  font-size: 20px;
+}
+
+.heroMeta {
+  margin: 0;
+  color: #d9edf4;
+}
+
+.weekTag,
+.overrideTag,
+.loadingPill,
+.statusText {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.loadingPill {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.notice {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  border: 1px solid #c6d7e3;
+  border-radius: 8px;
+  background: #edf6fb;
+  padding: 13px 14px;
+  color: #36576d;
+}
+
+.noticeButton {
+  width: fit-content;
+  padding: 0 16px;
+}
+
+.controlPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 12px;
+}
+
+.controlBlock {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.controlLabel {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chipGroup,
+.controlActions,
+.adminActions,
+.shiftLine,
+.assignee {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 74px;
+  padding: 0 12px;
+}
+
+.chip.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.memberDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #dcecf4;
+  color: var(--accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chip.active .memberDot {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.controlActions {
+  justify-content: flex-end;
+}
+
+.segmented {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-cool);
+  padding: 3px;
+}
+
+.segmented button {
+  min-width: 64px;
+  min-height: 34px;
+  border: 0;
+  background: transparent;
+}
+
+.segmented button.active {
+  background: #fff;
+  color: var(--accent-strong);
+  box-shadow: 0 4px 12px rgba(31, 54, 78, 0.09);
+}
+
+.primaryGhost {
+  min-width: 92px;
+  border-color: #b6ccd9;
+  color: var(--accent-strong);
+}
+
+.primaryButton {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.adminModeBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  border: 1px solid #b8d6df;
+  border-radius: 8px;
+  background: #edf8fb;
+  padding: 10px 12px;
+  color: #244b5f;
+}
+
+.adminModeBar div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.adminModeBar strong {
+  font-size: 14px;
+}
+
+.adminModeBar span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.adminModeBar button {
+  min-height: 34px;
+  border-color: #b6ccd9;
+  padding: 0 14px;
+  color: var(--accent-strong);
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.overviewCard {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 22px rgba(31, 54, 78, 0.04);
+}
+
+.overviewCard {
+  display: grid;
+  gap: 5px;
+  min-height: 70px;
+  padding: 12px 14px;
+}
+
+.overviewCard span,
+.sectionTitle p,
+.field span {
+  color: var(--muted);
+}
+
+.overviewCard strong {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.adminPanel {
+  margin-top: 14px;
+}
+
+.adminPanel,
+.monthSection {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.adminPanel {
+  padding: 18px;
+}
+
+.panelHeader,
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sectionTitle h2,
+.sectionTitle p {
+  margin-bottom: 0;
+}
+
+.statusText {
+  background: #edf3f7;
+  color: var(--muted);
+}
+
+.statusText.error {
+  background: #f6e9ed;
+  color: var(--danger);
+}
+
+.statusText.saved {
+  background: #e7f3ef;
+  color: var(--success);
+}
+
+.adminGrid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.memberEditor {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.adminActions {
+  grid-column: 1 / -1;
+}
+
+.adminActions button {
+  padding: 0 16px;
+}
+
+.scheduleArea {
+  display: grid;
+  grid-template-columns: repeat(var(--schedule-columns, 1), minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.scheduleColumn {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.monthSection {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+}
+
+.monthSection + .monthSection {
+  margin-top: 0;
+}
+
+.scheduleList {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.scheduleCard {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 170px;
+  align-items: center;
+  gap: 10px;
+  min-height: 66px;
+  border: 1px solid var(--soft-line);
+  border-radius: 8px;
+  background: #fbfdff;
+  padding: 8px;
+}
+
+.scheduleCard:not(:has(select)) {
+  grid-template-columns: 96px minmax(0, 1fr);
+  min-width: 0;
+}
+
+.dateTile {
+  display: grid;
+  gap: 2px;
+  border-radius: 8px;
+  background: #edf5fa;
+  padding: 9px 10px;
+}
+
+.dateTile strong {
+  color: var(--accent-strong);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.dateTile span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.shiftInfo {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.assignee {
+  gap: 7px;
+}
+
+.assignee strong {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.weekTag.big {
+  background: #dcecf4;
+  color: var(--accent-strong);
+}
+
+.weekTag.small {
+  background: #e7edf8;
+  color: var(--indigo);
+}
+
+.weekTag.holiday {
+  background: #e7f3ef;
+  color: var(--success);
+}
+
+.overrideTag {
+  background: #f5e7ec;
+  color: var(--danger);
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.calendarHead {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.calendarCell {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  min-height: 92px;
+  overflow: hidden;
+  border: 1px solid var(--soft-line);
+  border-radius: 8px;
+  background: #fbfdff;
+  padding: 7px;
+}
+
+.calendarCell.empty {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.calendarDate {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.calendarShift {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 2px 0 0;
+}
+
+.calendarShift .weekTag {
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  font-size: clamp(10px, 0.72vw, 12px);
+  line-height: 1.12;
+}
+
+.calendarShift strong {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(11px, 0.86vw, 14px);
+  line-height: 1.15;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendarShift select {
+  min-height: 34px;
+  padding: 0 8px;
+}
+
+.calendarEditor,
+.calendarAddForm {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.calendarEditor select,
+.calendarAddForm select,
+.calendarEditor button,
+.calendarAddForm button {
+  min-height: 24px;
+  width: 100%;
+  border-radius: 5px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+.calendarEditor button,
+.calendarAddForm button {
+  border-color: #b6ccd9;
+  color: var(--accent-strong);
+}
+
+.calendarAddType {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border-radius: 5px;
+  background: #e7f3ef;
+  color: var(--success);
+  padding: 0 5px;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .heroPanel,
+  .controlPanel,
+  .adminGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .controlActions {
+    justify-content: flex-start;
+  }
+
+  .overviewGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .memberEditor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scheduleCard:not(:has(select)) {
+    grid-template-columns: 82px minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .scheduleCard {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+
+  .scheduleCard select {
+    grid-column: 1 / -1;
+  }
+
+  .calendarGrid {
+    gap: 6px;
+  }
+
+  .calendarCell {
+    min-height: 82px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pageShell {
+    width: min(100% - 18px, 1180px);
+    padding-top: 10px;
+  }
+
+  .heroPanel,
+  .adminPanel,
+  .monthSection {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .overviewGrid,
+  .memberEditor {
+    grid-template-columns: 1fr;
+  }
+
+  .scheduleCard,
+  .scheduleCard:not(:has(select)) {
+    grid-template-columns: 78px minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .dateTile {
+    padding: 8px;
+  }
+
+  .dateTile strong {
+    font-size: 22px;
+  }
+
+  .panelHeader,
+  .adminModeBar,
+  .controlActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .chip {
+    flex: 1 1 42%;
+  }
+
+  .calendarGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calendarHead,
+  .calendarCell.empty {
+    display: none;
+  }
+}
